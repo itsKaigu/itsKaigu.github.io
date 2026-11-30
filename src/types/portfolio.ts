@@ -99,9 +99,12 @@ export interface PortfolioProfile {
   cvPdfPath: string;
   /** Filename suggested to visitors when downloading the CV */
   cvFileName: string;
-  /** Relative path to portrait image inside public/assets/profile/ */
-  portraitImageUrl: string;
-  portraitAlt: string;
+  /** Optional legacy portrait path */
+  portraitImageUrl?: string;
+  portraitAlt?: string;
+  /** Relative path to hero banner portrait image */
+  heroPortraitImageUrl: string;
+  heroPortraitAlt: string;
   socials: {
     linkedin: string;
     linkedinHandle: string;

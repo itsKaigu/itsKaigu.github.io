@@ -115,7 +115,10 @@ test('My Projects preserves GlycoSnap links, tech stack, video demo, and screens
 
 test('All local asset paths referenced in portfolioData exist inside public/', () => {
   const localPaths: string[] = [
-    portfolioData.profile.portraitImageUrl,
+    ...(portfolioData.profile.portraitImageUrl
+      ? [portfolioData.profile.portraitImageUrl]
+      : []),
+    portfolioData.profile.heroPortraitImageUrl,
     portfolioData.profile.cvPdfPath,
     ...portfolioData.designs.flatMap((d) => [d.thumbnail, ...d.previewImages]),
     ...portfolioData.projects.flatMap((p) => [

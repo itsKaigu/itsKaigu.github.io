@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Check, Copy, Mail } from 'lucide-react';
 import type { PortfolioProfile } from '../../types/portfolio';
 import {
@@ -15,15 +15,30 @@ interface ContactFooterProps {
 
 export function ContactFooter({ profile }: ContactFooterProps) {
   const [copiedEmail, setCopiedEmail] = useState(false);
+  const copyTimerRef = useRef<number | null>(null);
+
+  useEffect(() => {
+    return () => {
+      if (copyTimerRef.current !== null) {
+        window.clearTimeout(copyTimerRef.current);
+      }
+    };
+  }, []);
 
   const handleCopyEmail = async () => {
     try {
       await navigator.clipboard.writeText(profile.email);
-      setCopiedEmail(true);
-      window.setTimeout(() => setCopiedEmail(false), 2200);
     } catch {
+      // Fallback: still acknowledge copy attempt if clipboard API is restricted
+    } finally {
       setCopiedEmail(true);
-      window.setTimeout(() => setCopiedEmail(false), 2200);
+      if (copyTimerRef.current !== null) {
+        window.clearTimeout(copyTimerRef.current);
+      }
+      copyTimerRef.current = window.setTimeout(() => {
+        setCopiedEmail(false);
+        copyTimerRef.current = null;
+      }, 2200);
     }
   };
 
@@ -39,7 +54,7 @@ export function ContactFooter({ profile }: ContactFooterProps) {
         <SparkleStar className="pointer-events-none absolute top-11 right-6 h-2.5 w-2.5 text-[var(--accent-blush-deep)]" />
 
         <div className="relative z-10 grid grid-cols-1 items-center gap-8 md:grid-cols-12">
-          {/* Left Side: Reference "Let's Work Together!" Heading & Invitation */}
+          {/* Left Side: "Let's Work Together!" Heading & Invitation */}
           <div className="md:col-span-6">
             <h2
               id="contact-heading"

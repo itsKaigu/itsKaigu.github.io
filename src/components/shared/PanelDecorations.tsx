@@ -175,3 +175,60 @@ export function SubtleHeartFlourish({
     </svg>
   );
 }
+
+export function HeroPortraitRipples({
+  className = 'pointer-events-none absolute inset-0 h-full w-full',
+}: {
+  className?: string;
+}) {
+  return (
+    <svg
+      viewBox="0 0 400 460"
+      fill="none"
+      aria-hidden="true"
+      className={`overflow-visible ${className}`}
+    >
+      {/* Innermost delicate lavender organic ripple */}
+      <path
+        d="M204 54C252 50 296 76 318 122C338 164 330 218 326 266C322 316 296 364 248 386C198 408 134 402 96 362C60 324 54 264 62 208C70 154 78 106 118 76C146 55 174 56 204 54Z"
+        stroke="#B99EE8"
+        strokeWidth="1.45"
+        strokeOpacity="0.62"
+        className="hero-ripple-ring hero-ripple-1"
+      />
+      {/* Second soft purple flowing wave contour (phase-shifted asymmetry) */}
+      <path
+        d="M184 40C244 32 308 62 332 114C352 158 352 214 342 268C332 324 304 378 250 402C194 426 122 414 82 372C44 332 42 270 46 212C50 156 66 96 110 64C136 45 156 44 184 40Z"
+        stroke="#6C3FD1"
+        strokeWidth="1.2"
+        strokeOpacity="0.36"
+        className="hero-ripple-ring hero-ripple-2"
+      />
+      {/* Third blush pink organic undulating ripple */}
+      <path
+        d="M216 28C276 34 326 70 348 126C368 178 362 242 348 296C334 352 296 398 238 418C178 438 112 426 68 380C28 338 28 272 34 208C40 148 56 84 108 50C142 28 180 24 216 28Z"
+        stroke="#E89BC0"
+        strokeWidth="1.35"
+        strokeOpacity="0.56"
+        className="hero-ripple-ring hero-ripple-3"
+      />
+      {/* Fourth outer lavender flowing echo */}
+      <path
+        d="M192 16C262 10 334 52 362 116C386 172 378 242 364 304C350 366 306 416 242 434C174 452 96 436 52 384C14 338 14 268 20 198C26 132 48 68 106 36C136 19 162 19 192 16Z"
+        stroke="#C5AEEC"
+        strokeWidth="1.05"
+        strokeOpacity="0.38"
+        className="hero-ripple-ring hero-ripple-4"
+      />
+      {/* Fifth faint blush-lavender outer whisper wave */}
+      <path
+        d="M218 8C286 16 350 62 376 130C398 188 390 260 374 322C358 384 310 432 240 448C168 464 88 444 40 390C2 346 4 268 10 194C16 124 44 58 104 26C140 7 180 4 218 8Z"
+        stroke="#DFA7CA"
+        strokeWidth="0.9"
+        strokeOpacity="0.24"
+        className="hero-ripple-ring hero-ripple-5"
+      />
+    </svg>
+  );
+}
+
