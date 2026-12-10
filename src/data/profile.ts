@@ -8,11 +8,11 @@ import type { PortfolioProfile } from '../types/portfolio';
 export const profile: PortfolioProfile = {
   fullName: 'Kaigu Ann',
   brandWordmark: 'Kaigu Ann',
-  cornerTitleLine1: 'UI/UX Designer',
-  cornerTitleLine2: '& Software Developer',
+  cornerTitleLine1: 'Software Developer',
+  cornerTitleLine2: '& UI/UX Designer',
   portfolioYearLabel: '2026 Portfolio',
   aboutText:
-    "Hi, I'm Kaigu! I'm a UI/UX designer and developer who enjoys turning ideas into digital experiences that are both functional and enjoyable to use. I love exploring the creative side of technology, from designing interfaces to building responsive websites and applications. I enjoy seeing an idea come to life. And yes, I designed and built this portfolio website myself!",
+    "Hi, I'm Kaigu! I'm a UI/UX designer and Software Developer who enjoys turning ideas into digital experiences that are both functional and enjoyable to use. I love exploring the creative side of technology, from designing interfaces to building responsive websites and applications. I enjoy seeing an idea come to life. And yes, I designed and built this portfolio website myself!",
   aboutSignOff: "Let's create something meaningful!",
   contactHeading: "Let's Work Together!",
   contactInvitation:
